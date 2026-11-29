@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 - 2026-11-29
+
+- The headless display no longer locks itself: its compositor's own screen locker kicked in after
+  the idle timeout, so every screenshot showed a lock screen, and it marked your desktop login as
+  locked too. It now starts with no lock screen at all.
+
 ## 0.2.1 - 2026-11-24
 
 - CLI: `-h`/`--help` after a command prints the help instead of running the command (`cycle --help`

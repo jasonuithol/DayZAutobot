@@ -562,8 +562,10 @@ def start_display(idir, name, window):
     session.chmod(0o755)
     log = open(idir / "kwin.log", "w")
     env = {k: v for k, v in os.environ.items() if k not in ("WAYLAND_DISPLAY", "DISPLAY", "DBUS_SESSION_BUS_ADDRESS")}
-    p = subprocess.Popen(["dbus-run-session", "--", "kwin_wayland", "--virtual", "--xwayland", "--width", w,
-                          "--height", h, "--socket", f"autobot-{name}-{os.getpid()}", "--exit-with-session", str(session)],
+    # --no-lockscreen: nobody ever touches this display, so kwin's own locker would lock it after the
+    # idle timeout (every screenshot then shows its lock screen) and mark YOUR login session locked
+    p = subprocess.Popen(["dbus-run-session", "--", "kwin_wayland", "--virtual", "--xwayland", "--no-lockscreen",
+                          "--width", w, "--height", h, "--socket", f"autobot-{name}-{os.getpid()}", "--exit-with-session", str(session)],
                          stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, env=env,
                          start_new_session=True)
     for _ in range(100):
